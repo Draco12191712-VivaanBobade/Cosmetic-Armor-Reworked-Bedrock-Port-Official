@@ -1,0 +1,9 @@
+pack.name=Cosmetic Armor Reworked
+pack.description=Wear two sets of armor: one for looks, one for protection.
+cos.key.opencosarmorinventory=OpenCosmeticArmorInventory
+cos.gui.buttoncos=Armadura Cosmética
+cos.gui.buttonnormal=Normal
+cos.command.clearcosarmor.success.single=Removidos %s itens do inventário da armadura cosmética do jogador %s
+cos.command.clearcosarmor.success.multiple=Removidos %s itens do inventário dea armadura cosmética de %s jogadores
+car.msg.welcome=Armadura cosmética: olhe para cima e toque duas vezes em agachar para abrir o inventário de armadura cosmética.
+car.ui.loading=Sua armadura cosmética ainda está carregando. Tente de novo em instantes.

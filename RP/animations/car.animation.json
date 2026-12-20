@@ -1,0 +1,235 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.car.elytra.default": {
+      "loop": true,
+      "bones": {
+        "car_ely": {
+          "scale": 1.067
+        },
+        "car_lwing": {
+          "position": [
+            4.5,
+            4,
+            -2
+          ],
+          "rotation": [
+            15,
+            0,
+            -13
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        },
+        "car_rwing": {
+          "position": [
+            -4.5,
+            4,
+            -2
+          ],
+          "rotation": [
+            15,
+            0,
+            13
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "animation.car.elytra.gliding": {
+      "loop": true,
+      "bones": {
+        "car_ely": {
+          "scale": 1.067
+        },
+        "car_lwing": {
+          "position": [
+            2,
+            2,
+            -2
+          ],
+          "rotation": [
+            "variable.ratio = (query.position_delta(1) < 0) ? 1 - math.pow(-query.movement_direction(1), 1.5) : 1; return math.lerp(15, 20, variable.ratio);",
+            0,
+            "math.lerp(-15, -90, variable.ratio)"
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        },
+        "car_rwing": {
+          "position": [
+            -2,
+            2,
+            -2
+          ],
+          "rotation": [
+            "variable.ratio = (query.position_delta(1) < 0) ? 1 - math.pow(-query.movement_direction(1), 1.5) : 1; return math.lerp(15, 20, variable.ratio);",
+            0,
+            "math.lerp(15, 90, variable.ratio)"
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "animation.car.elytra.sneaking": {
+      "loop": true,
+      "bones": {
+        "car_ely": {
+          "scale": 1.067
+        },
+        "car_lwing": {
+          "position": [
+            2,
+            3,
+            -2
+          ],
+          "rotation": [
+            20,
+            -15,
+            -45
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        },
+        "car_rwing": {
+          "position": [
+            -2,
+            3,
+            -2
+          ],
+          "rotation": [
+            20,
+            15,
+            45
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "animation.car.elytra.sleeping": {
+      "loop": true,
+      "bones": {
+        "car_ely": {
+          "scale": 1.067
+        },
+        "car_lwing": {
+          "position": [
+            5,
+            4,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            -15
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        },
+        "car_rwing": {
+          "position": [
+            -5,
+            4,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            15
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "animation.car.elytra.swimming": {
+      "loop": true,
+      "bones": {
+        "car_ely": {
+          "scale": 1.067
+        },
+        "car_lwing": {
+          "position": [
+            5,
+            2,
+            -2
+          ],
+          "rotation": [
+            "query.swim_amount * 15",
+            0,
+            -15
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        },
+        "car_rwing": {
+          "position": [
+            -5,
+            2,
+            -2
+          ],
+          "rotation": [
+            "query.swim_amount * 15",
+            0,
+            15
+          ],
+          "scale": [
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "animation.car.heads": {
+      "loop": true,
+      "bones": {
+        "car_skull": {
+          "scale": 1.1875
+        },
+        "car_phead": {
+          "scale": 1.1875
+        },
+        "car_piglin": {
+          "scale": 1.1875
+        },
+        "car_dragon": {
+          "scale": 0.75
+        },
+        "car_pump": {
+          "scale": 1.25
+        }
+      }
+    }
+  }
+}

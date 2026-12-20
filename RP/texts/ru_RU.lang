@@ -1,0 +1,9 @@
+pack.name=Cosmetic Armor Reworked
+pack.description=Wear two sets of armor: one for looks, one for protection.
+cos.key.opencosarmorinventory=Открытый инвентарь косметической брони
+cos.gui.buttoncos=Косметическая броня
+cos.gui.buttonnormal=Нормальная
+cos.command.clearcosarmor.success.single=Удалены %s предметы в инвентаре косметической брони у игрока %s
+cos.command.clearcosarmor.success.multiple=Удалены %s i предметы в инвентаре косметической брони у %s игроков
+car.msg.welcome=Косметическая броня: посмотрите прямо вверх и дважды нажмите «красться», чтобы открыть инвентарь косметической брони.
+car.ui.loading=Косметическая броня ещё загружается. Попробуйте чуть позже.

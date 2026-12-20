@@ -1,0 +1,280 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.car.h_leather": {
+      "geometry": "Geometry.car_helmet",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_leather_glint : Material.car_leather"
+        }
+      ],
+      "textures": [
+        "Texture.car_leather_1",
+        "Texture.car_glint"
+      ],
+      "color": {
+        "r": "math.floor(query.property('car:hc') / 65536) / 255",
+        "g": "math.mod(math.floor(query.property('car:hc') / 256), 256) / 255",
+        "b": "math.mod(query.property('car:hc'), 256) / 255",
+        "a": "1.0"
+      }
+    },
+    "controller.render.car.h_armor": {
+      "arrays": {
+        "textures": {
+          "Array.car_h": [
+            "Texture.car_chain_1",
+            "Texture.car_iron_1",
+            "Texture.car_gold_1",
+            "Texture.car_diamond_1",
+            "Texture.car_netherite_1",
+            "Texture.car_turtle_1",
+            "Texture.car_copper_1"
+          ]
+        }
+      },
+      "geometry": "Geometry.car_helmet",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_armor_glint : Material.car_armor"
+        }
+      ],
+      "textures": [
+        "Array.car_h[query.property('car:h') - 3]",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.h_pump_f": {
+      "geometry": "Geometry.car_pump_f",
+      "materials": [
+        {
+          "*": "Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_pumpkin_face"
+      ]
+    },
+    "controller.render.car.h_pump_s": {
+      "geometry": "Geometry.car_pump_s",
+      "materials": [
+        {
+          "*": "Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_pumpkin_side"
+      ]
+    },
+    "controller.render.car.h_pump_t": {
+      "geometry": "Geometry.car_pump_t",
+      "materials": [
+        {
+          "*": "Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_pumpkin_top"
+      ]
+    },
+    "controller.render.car.h_skull": {
+      "geometry": "Geometry.car_skull",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_head_glint : Material.car_head"
+        }
+      ],
+      "textures": [
+        "Array.car_skulls[query.property('car:h') - 11]",
+        "Texture.car_glint"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.car_skulls": [
+            "Texture.car_skeleton",
+            "Texture.car_wither",
+            "Texture.car_zombie",
+            "Texture.car_creeper"
+          ]
+        }
+      }
+    },
+    "controller.render.car.h_piglin": {
+      "geometry": "Geometry.car_piglin",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_head_glint : Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_piglin",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.h_dragon": {
+      "geometry": "Geometry.car_dragon",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_head_glint : Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_dragon",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.h_phead": {
+      "geometry": "Geometry.car_phead",
+      "materials": [
+        {
+          "*": "query.property('car:hg') ? Material.car_head_glint : Material.car_head"
+        }
+      ],
+      "textures": [
+        "Texture.car_steve",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.c_leather": {
+      "geometry": "Geometry.car_chest",
+      "materials": [
+        {
+          "*": "query.property('car:cg') ? Material.car_leather_glint : Material.car_leather"
+        }
+      ],
+      "textures": [
+        "Texture.car_leather_1",
+        "Texture.car_glint"
+      ],
+      "color": {
+        "r": "math.floor(query.property('car:cc') / 65536) / 255",
+        "g": "math.mod(math.floor(query.property('car:cc') / 256), 256) / 255",
+        "b": "math.mod(query.property('car:cc'), 256) / 255",
+        "a": "1.0"
+      }
+    },
+    "controller.render.car.c_armor": {
+      "arrays": {
+        "textures": {
+          "Array.car_c": [
+            "Texture.car_chain_1",
+            "Texture.car_iron_1",
+            "Texture.car_gold_1",
+            "Texture.car_diamond_1",
+            "Texture.car_netherite_1",
+            "Texture.car_diamond_1",
+            "Texture.car_copper_1"
+          ]
+        }
+      },
+      "geometry": "Geometry.car_chest",
+      "materials": [
+        {
+          "*": "query.property('car:cg') ? Material.car_armor_glint : Material.car_armor"
+        }
+      ],
+      "textures": [
+        "Array.car_c[query.property('car:c') - 3]",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.c_elytra": {
+      "geometry": "Geometry.car_elytra",
+      "materials": [
+        {
+          "*": "query.property('car:cg') ? Material.car_elytra_glint : Material.car_elytra"
+        }
+      ],
+      "textures": [
+        "Texture.car_elytra",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.l_leather": {
+      "geometry": "Geometry.car_legs",
+      "materials": [
+        {
+          "*": "query.property('car:lg') ? Material.car_leather_glint : Material.car_leather"
+        }
+      ],
+      "textures": [
+        "Texture.car_leather_2",
+        "Texture.car_glint"
+      ],
+      "color": {
+        "r": "math.floor(query.property('car:lc') / 65536) / 255",
+        "g": "math.mod(math.floor(query.property('car:lc') / 256), 256) / 255",
+        "b": "math.mod(query.property('car:lc'), 256) / 255",
+        "a": "1.0"
+      }
+    },
+    "controller.render.car.l_armor": {
+      "arrays": {
+        "textures": {
+          "Array.car_l": [
+            "Texture.car_chain_2",
+            "Texture.car_iron_2",
+            "Texture.car_gold_2",
+            "Texture.car_diamond_2",
+            "Texture.car_netherite_2",
+            "Texture.car_diamond_2",
+            "Texture.car_copper_2"
+          ]
+        }
+      },
+      "geometry": "Geometry.car_legs",
+      "materials": [
+        {
+          "*": "query.property('car:lg') ? Material.car_armor_glint : Material.car_armor"
+        }
+      ],
+      "textures": [
+        "Array.car_l[query.property('car:l') - 3]",
+        "Texture.car_glint"
+      ]
+    },
+    "controller.render.car.f_leather": {
+      "geometry": "Geometry.car_boots",
+      "materials": [
+        {
+          "*": "query.property('car:fg') ? Material.car_leather_glint : Material.car_leather"
+        }
+      ],
+      "textures": [
+        "Texture.car_leather_1",
+        "Texture.car_glint"
+      ],
+      "color": {
+        "r": "math.floor(query.property('car:fc') / 65536) / 255",
+        "g": "math.mod(math.floor(query.property('car:fc') / 256), 256) / 255",
+        "b": "math.mod(query.property('car:fc'), 256) / 255",
+        "a": "1.0"
+      }
+    },
+    "controller.render.car.f_armor": {
+      "arrays": {
+        "textures": {
+          "Array.car_f": [
+            "Texture.car_chain_1",
+            "Texture.car_iron_1",
+            "Texture.car_gold_1",
+            "Texture.car_diamond_1",
+            "Texture.car_netherite_1",
+            "Texture.car_diamond_1",
+            "Texture.car_copper_1"
+          ]
+        }
+      },
+      "geometry": "Geometry.car_boots",
+      "materials": [
+        {
+          "*": "query.property('car:fg') ? Material.car_armor_glint : Material.car_armor"
+        }
+      ],
+      "textures": [
+        "Array.car_f[query.property('car:f') - 3]",
+        "Texture.car_glint"
+      ]
+    }
+  }
+}

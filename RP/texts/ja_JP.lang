@@ -1,0 +1,9 @@
+pack.name=Cosmetic Armor Reworked
+pack.description=Wear two sets of armor: one for looks, one for protection.
+cos.key.opencosarmorinventory=コスメチックインベントリを開く
+cos.gui.buttoncos=コスメチック
+cos.gui.buttonnormal=ノーマル
+cos.command.clearcosarmor.success.single=プレイヤー %2$s のコスメチックインベントリから %1$s 個のアイテムを消去しました
+cos.command.clearcosarmor.success.multiple=%2$s 人のプレイヤーのコスメチックインベントリから %1$s 個のアイテムを消去しました
+car.msg.welcome=コスメチック: 真上を見てスニークを2回押すと、コスメチックインベントリが開きます。
+car.ui.loading=コスメチック防具を読み込み中です。少し待ってからもう一度試してください。

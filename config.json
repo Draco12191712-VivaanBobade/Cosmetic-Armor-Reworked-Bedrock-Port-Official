@@ -1,0 +1,41 @@
+{
+  "type": "minecraftBedrock",
+  "name": "Cosmetic Armor Reworked: Bedrock Port (Official)",
+  "namespace": "car",
+  "authors": [
+    "Draco12191712 (Vivaan Bobade)"
+  ],
+  "targetVersion": "1.26.60",
+  "description": "This mod allows you to wear two sets of armor, one for display, one for function. Original by LainMI. Bedrock port by Draco12191712 (Vivaan Bobade) V0.0.1",
+  "experimentalGameplay": {},
+  "bdsProject": false,
+  "packs": {
+    "behaviorPack": "./BP",
+    "resourcePack": "./RP"
+  },
+  "worlds": [
+    "./worlds/*"
+  ],
+  "compiler": {
+    "plugins": [
+      "generatorScripts",
+      "typeScript",
+      "entityIdentifierAlias",
+      "customEntityComponents",
+      "customItemComponents",
+      "customBlockComponents",
+      "customCommands",
+      "moLang",
+      [
+        "simpleRewrite",
+        {
+          "packName": "Cosmetic Armor Reworked: Bedrock Port (Official)"
+        }
+      ],
+      "formatVersionCorrection"
+    ]
+  },
+  "bridge": {
+    "formatVersion": 1
+  }
+}

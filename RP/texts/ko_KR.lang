@@ -1,0 +1,9 @@
+pack.name=Cosmetic Armor Reworked
+pack.description=Wear two sets of armor: one for looks, one for protection.
+cos.key.opencosarmorinventory=코스메틱 아머 인벤토리 열기
+cos.gui.buttoncos=코스메틱 아머
+cos.gui.buttonnormal=보통
+cos.command.clearcosarmor.success.single=%s 아이템을 %s 플레이어의 코스메틱 인벤토리에서 지웠습니다.
+cos.command.clearcosarmor.success.multiple=%s 아이템들을 %s 플레이어의 코스메틱 인벤토리에서 지웠습니다.
+car.msg.welcome=코스메틱 아머: 바로 위를 보고 웅크리기를 두 번 누르면 코스메틱 아머 인벤토리가 열립니다.
+car.ui.loading=코스메틱 아머를 불러오는 중입니다. 잠시 후 다시 시도하세요.

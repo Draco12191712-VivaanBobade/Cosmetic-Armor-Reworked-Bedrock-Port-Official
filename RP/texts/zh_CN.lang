@@ -1,0 +1,9 @@
+pack.name=Cosmetic Armor Reworked
+pack.description=Wear two sets of armor: one for looks, one for protection.
+cos.key.opencosarmorinventory=打开时装物品栏
+cos.gui.buttoncos=时装
+cos.gui.buttonnormal=普通
+cos.command.clearcosarmor.success.single=已从玩家%2$s的时装物品栏里移除了%1$s个物品
+cos.command.clearcosarmor.success.multiple=已从%2$s名玩家的时装物品栏里移除了%1$s个物品
+car.msg.welcome=时装：抬头正视上方并连按两次潜行，即可打开时装物品栏。
+car.ui.loading=时装仍在加载中，请稍后再试。
