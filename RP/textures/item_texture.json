@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "cosmetic_armor_reworked",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "car_ph_0": {
+      "textures": "textures/ui/empty_armor_slot_helmet"
+    },
+    "car_ph_1": {
+      "textures": "textures/ui/empty_armor_slot_chestplate"
+    },
+    "car_ph_2": {
+      "textures": "textures/ui/empty_armor_slot_leggings"
+    },
+    "car_ph_3": {
+      "textures": "textures/ui/empty_armor_slot_boots"
+    },
+    "car_tok": {
+      "textures": "textures/items/car/clear"
+    },
+    "car_tg": {
+      "textures": "textures/items/car/clear"
+    }
+  }
+}
