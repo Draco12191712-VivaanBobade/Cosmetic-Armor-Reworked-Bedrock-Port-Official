@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "car:locker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/car/clear"
+      },
+      "geometry": {
+        "default": "geometry.trident"
+      }
+    }
+  }
+}
