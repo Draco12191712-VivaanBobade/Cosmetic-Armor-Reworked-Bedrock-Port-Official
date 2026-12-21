@@ -1,73 +1,69 @@
 {
-	"format_version": 3,
-	"metadata": {
-		"authors": [
-			"Draco12191712 (Vivaan Bobade)",
-			"LainMI (original Cosmetic Armor Reworked)"
-		],
-		"license": "MMPL-1.0.1",
-		"url": "https://github.com/Draco12191712-VivaanBobade/Cosmetic-Armor-Reworked-Bedrock-Port-Official",
-		"product_type": "addon",
-		"generated_with": {
-			"bridge": [
-				"2.7.54"
-			],
-			"dash": [
-				"0.11.7"
-			]
-		}
-	},
-	"header": {
-		"name": "§6§lCosmetic Armor Reworked§r §c[BP]§r",
-		"description": "§eWear two sets of armor: one for display, one for function.§r\n\n§7Original mod by: §fLainMI§r\n§7Bedrock port by: §bDraco12191712§r\n§7License: §fMMPL 1.0.1§r\n§8v1.0.0",
-		"min_engine_version": "1.26.60",
-		"uuid": "c3a7e1f2-5b8d-4e6a-9f1c-2d4b6a8e0c13",
-		"version": "1.0.0"
-	},
-	"modules": [
-		{
-			"type": "data",
-			"uuid": "7e2c9a14-3f6b-4d8e-a1c5-9b0d2e4f6a87",
-			"version": "1.0.0"
-		},
-		{
-			"type": "script",
-			"language": "javascript",
-			"uuid": "a5d81c3e-7b2f-4a9d-8e6c-1f3b5d7a9c20",
-			"entry": "scripts/main.js",
-			"version": "1.0.0"
-		}
-	],
-	"dependencies": [
-		{
-			"uuid": "4f9b2d6a-8c1e-4b3f-a7d5-6e0c2a4b8d91",
-			"version": "1.0.0"
-		},
-		{
-			"module_name": "@minecraft/server",
-			"version": "2.10.0"
-		},
-		{
-			"module_name": "@minecraft/server-ui",
-			"version": "2.2.0"
-		}
-	],
-	"settings": [
-		{
-			"type": "label",
-			"text": "Cosmetic Armor Reworked"
-		},
-		{
-			"type": "toggle",
-			"name": "car:keep",
-			"text": "Keep cosmetic armor through death",
-			"default": false
-		},
-		{
-			"type": "toggle",
-			"name": "car:nohat",
-			"text": "Disable the /coshat command",
-			"default": false
-		}
-	]
+  "format_version": 3,
+  "metadata": {
+    "authors": [
+      "Draco12191712 (Vivaan Bobade)",
+      "LainMI (original Cosmetic Armor Reworked)"
+    ],
+    "license": "MMPL-1.0.1",
+    "url": "https://github.com/Draco12191712-VivaanBobade/Cosmetic-Armor-Reworked-Bedrock-Port-Official",
+    "product_type": "addon",
+    "generated_with": {
+      "bridge": [
+        "2.7.54"
+      ],
+      "dash": [
+        "0.11.7"
+      ]
+    }
+  },
+  "header": {
+    "name": "§6§lCosmetic Armor Reworked§r §c[BP]§r",
+    "description": "§eWear two sets of armor: one for display, one for function.§r\n\n§7Original mod by: §fLainMI§r\n§7Bedrock port by: §bDraco12191712§r\n§7License: §fMMPL 1.0.1§r\n§8v1.0.0",
+    "min_engine_version": "1.26.70",
+    "uuid": "c3a7e1f2-5b8d-4e6a-9f1c-2d4b6a8e0c13",
+    "version": "1.0.0"
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7e2c9a14-3f6b-4d8e-a1c5-9b0d2e4f6a87",
+      "version": "1.0.0"
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "a5d81c3e-7b2f-4a9d-8e6c-1f3b5d7a9c20",
+      "entry": "scripts/main.js",
+      "version": "1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4f9b2d6a-8c1e-4b3f-a7d5-6e0c2a4b8d91",
+      "version": "1.0.0"
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.13.0-beta"
+    }
+  ],
+  "settings": [
+    {
+      "type": "label",
+      "text": "Cosmetic Armor Reworked"
+    },
+    {
+      "type": "toggle",
+      "name": "car:keep",
+      "text": "Keep cosmetic armor through death",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "name": "car:nohat",
+      "text": "Disable the /coshat command",
+      "default": false
+    }
+  ]
 }

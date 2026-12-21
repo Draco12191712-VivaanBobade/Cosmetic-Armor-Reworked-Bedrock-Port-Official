@@ -1,15 +1,18 @@
 import * as mc from "@minecraft/server"
-import * as ui from '@minecraft/server-ui';
-import idz from "./idz.js"
 
 var w = mc.world
 var s = mc.system
-let SLOTS = [mc.EquipmentSlot.Head, mc.EquipmentSlot.Chest, mc.EquipmentSlot.Legs, mc.EquipmentSlot.Feet]
+var TS = 35
+var PH = ["car:ph_0", "car:ph_1", "car:ph_2", "car:ph_3"]
+var TOK = "car:tok", TG = "car:tg", LK = "car:locker"
+var VN = 10, VT = "cos.gui.buttoncos"
 var propnames = ["car:h", "car:c", "car:l", "car:f"]
 var names = ['helmet', 'chestplate', 'leggings', 'boots']
 var thingz = {}
-var t4p = {};
-var xtra = -1
+var dirt = new Set()
+var vdirt = new Set()
+var spq = []
+var qd = false
 var mats = ["leather", "chainmail", "iron", "golden", "diamond", "netherite", "turtle", "copper"]
 var lookTable_final = [{}, {}, {}, {}]
 for (var i = 0; i < mats.length; i++) {
@@ -24,7 +27,6 @@ lookTable_final[0]["zombie_head"] = 13
 lookTable_final[0]["creeper_head"] = 14
 lookTable_final[0]["piglin_head"] = 15; lookTable_final[0]["dragon_head"] = 16; lookTable_final[0]["player_head"] = 17
 lookTable_final[1]["elytra"] = 10
-var ench2 = { protection: "protect.all", fire_protection: "protect.fire", feather_falling: "protect.fall", blast_protection: "protect.explosion", projectile_protection: "protect.projectile", respiration: "oxygen", aqua_affinity: "waterWorker", depth_strider: "waterWalker", frost_walker: "frostwalker", binding: "curse.binding", vanishing: "curse.vanishing", sharpness: "damage.all", smite: "damage.undead", bane_of_arthropods: "damage.arthropods", fire_aspect: "fire", looting: "lootBonus", efficiency: "digging", silk_touch: "untouching", unbreaking: "durability", fortune: "lootBonusDigger", power: "arrowDamage", punch: "arrowKnockback", flame: "arrowFire", infinity: "arrowInfinite", luck_of_the_sea: "lootBonusFishing", lure: "fishingSpeed", impaling: "tridentImpaling", riptide: "tridentRiptide", loyalty: "tridentLoyalty", channeling: "tridentChanneling", multishot: "crossbowMultishot", piercing: "crossbowPiercing", quick_charge: "crossbowQuickCharge", breach: "heavy_weapon.breach", density: "heavy_weapon.density", wind_burst: "heavy_weapon.windburst" }
 
 function CONFIGGET() {
   var a = { keep: false, nohat: false }
@@ -36,104 +38,26 @@ function CONFIGGET() {
 
 function gm2(p) {
   var x = p.getDynamicProperty("car:m")
-  if (x == undefined) return { k: [false, false, false, false], h: {}, wl: false }
-  return JSON.parse(x)
+  var m = { k: [false, false, false, false], h: {}, w2: false, w3: false, v: false, hat: "" }
+  if (x == undefined) return m
+  try {
+    var o = JSON.parse(x)
+    for (var kk in o) m[kk] = o[kk]
+  } catch (e) { }
+  return m
 }
-function sm2(p, m) { p.setDynamicProperty("car:m", JSON.stringify(m)) }
+function sm2(p, m) { try { p.setDynamicProperty("car:m", JSON.stringify(m)) } catch (e) { } }
 
-function strucName(p) {
-  return "car:inv_" + p.id.replace("-", "n")
-}
-
-function findplace(p) {
-  var d = p.dimension
-  var yy = d.heightRange.min
-  var xx = Math.floor(p.location.x), zz = Math.floor(p.location.z)
-  for (var o = 0; o < 9; o++) {
-    var b = d.getBlock({ x: xx + o, y: yy, z: zz })
-    if (b && !b.getComponent("minecraft:inventory")) return b
-  }
-}
-
-function savestuff(p) {
-  var t = thingz[p.id]
-  if (!t) return
-  var b = findplace(p)
-  if (!b) {
-    s.runTimeout(function () { if (p.isValid) savestuff(p) }, 20)
-    return
-  }
-  var oldd = b.permutation
-  b.setType("minecraft:chest")
-  var c = b.getComponent("minecraft:inventory").container
-  for (var i = 0; i < 4; i++) c.setItem(i, t.it[i])
-  if (w.structureManager.get(strucName(p))) w.structureManager.delete(strucName(p))
-  w.structureManager.createFromWorld(strucName(p), b.dimension, b.location, b.location, { includeBlocks: true, includeEntities: false, saveMode: mc.StructureSaveMode.World })
-  c.clearAll()
-  b.setPermutation(oldd)
-}
-
-function loadStuffNow(p) {
-  var id = p.id
-  var t = thingz[id] = { it: [undefined, undefined, undefined, undefined], m: gm2(p), ok: false, v: false, sel: -1, op: false }
-  if (!w.structureManager.get(strucName(p))) {
-    t.ok = true
-    doTheProps(p)
-    return
-  }
-  var b = findplace(p)
-  if (!b) {
-    s.runTimeout(function () { if (p.isValid) loadStuffNow(p) }, 20)
-    return
-  }
-  var oldd = b.permutation
-  w.structureManager.place(strucName(p), b.dimension, b.location, { includeEntities: false })
-  var inv = b.getComponent("minecraft:inventory")
-  if (inv) {
-    for (var i = 0; i < 4; i++) t.it[i] = inv.container.getItem(i)
-    inv.container.clearAll()
-  }
-  b.setPermutation(oldd)
-  t.ok = true
-  doTheProps(p)
-}
-
-function doTheProps(p) {
-  var t = thingz[p.id]
-  for (var i = 0; i < 4; i++) {
-    var x = t.it[i], v = 0, col = 10511680, gl = false
-    if (t.m.k[i]) v = 1
-    else if (x) {
-      v = lookTable_final[i][x.typeId.replace("minecraft:", "")] || 1
-      var dy = x.getComponent("minecraft:dyeable")
-      if (dy) {
-        var cc = dy.color || dy.defaultColor
-        if (cc) col = Math.round(cc.red * 255) * 65536 + Math.round(cc.green * 255) * 256 + Math.round(cc.blue * 255)
-      }
-      var en = x.getComponent("minecraft:enchantable")
-      if (en && en.getEnchantments().length > 0) gl = true
-    }
-    p.setProperty(propnames[i], v)
-    p.setProperty(propnames[i] + "c", col)
-    p.setProperty(propnames[i] + "g", gl)
-  }
-  s.sendScriptEvent("car:changed", JSON.stringify(makeObj(p)))
-}
-
-function makeObj(p) {
-  var t = thingz[p.id]
-  var o = { player: p.name, id: p.id, slots: [], hidden: t.m.h }
-  for (var i = 0; i < 4; i++) {
-    var x = t.it[i]
-    o.slots.push({ slot: names[i], item: x ? x.typeId : "", amount: x ? x.amount : 0, name: x && x.nameTag ? x.nameTag : "", skin: !!t.m.k[i] })
-  }
-  return o
-}
-
-function fin(p) {
-  savestuff(p)
-  doTheProps(p)
-  sm2(p, thingz[p.id].m)
+function isCar(x) { return !!x && x.typeId.indexOf("car:") == 0 }
+function mkPh(i) { return new mc.ItemStack(PH[i], 1) }
+function amt(t) { return t.m.v ? 3 : 2 }
+function mkTok(t) { var x = new mc.ItemStack(TOK, amt(t)); x.keepOnDeath = true; return x }
+function mkTg(n) { return new mc.ItemStack(TG, n) }
+function inv(p) { var q = p.getComponent("minecraft:inventory"); return q ? q.container : undefined }
+function curz(p) { return p.getComponent("minecraft:cursor_inventory") }
+function vanish(x) {
+  var e = x.getComponent("minecraft:enchantable")
+  return !!e && e.getEnchantments().some(function (q) { return q.type.id.indexOf("vanishing") > -1 })
 }
 
 function canGo(x, i) {
@@ -147,210 +71,394 @@ function canGo(x, i) {
   return sl.indexOf("ArmorFeet") > -1 || /boots/.test(n)
 }
 
-function isCursed(p, x) {
-  if (!x || p.getGameMode() == mc.GameMode.Creative) return false
-  var e = x.getComponent("minecraft:enchantable")
-  if (!e) return false
-  return e.getEnchantments().some(function (q) { return q.type.id.indexOf("binding") > -1 })
-}
-
-function showForm(p, f, cb, n) {
-  n = n || 0
-  f.show(p).then(function (r) {
-    if (r.canceled && r.cancelationReason == ui.FormCancelationReason.UserBusy && n < 60) {
-      s.runTimeout(function () { if (p.isValid) showForm(p, f, cb, n + 1) }, 5)
-      return
-    }
-    cb(r)
-  })
-}
-
-function getz(p, k, c, eq) {
-  if (k < 4) return eq.getEquipment(SLOTS[k])
-  if (k == 4) return eq.getEquipment(mc.EquipmentSlot.Offhand)
-  if (k < 9) return thingz[p.id].it[k - 5]
-  if (k < 40) return c.getItem(k - 4)
-  return c.getItem(k - 40)
-}
-
-function setz(p, k, x, c, eq) {
-  if (k < 4) return eq.setEquipment(SLOTS[k], x)
-  if (k == 4) return eq.setEquipment(mc.EquipmentSlot.Offhand, x)
-  if (k < 9) { thingz[p.id].it[k - 5] = x; return true }
-  if (k < 40) { c.setItem(k - 4, x); return true }
-  c.setItem(k - 40, x)
-  return true
-}
-
-function okz(k, x) {
-  if (k < 4) return canGo(x, k)
-  if (k > 4 && k < 9) return canGo(x, k - 5)
-  return true
-}
-
-function maxz(k, x) {
-  if (k < 4 || (k > 4 && k < 9)) return 1
-  return x.maxAmount
-}
-
-function iconOf(x, g) {
-  if (xtra < 0) {
-    xtra = 0
-    for (var it of mc.ItemTypes.getAll()) if (it.id.indexOf("minecraft:") != 0 && !mc.BlockTypes.get(it.id)) xtra++
-  }
-  var n = x.typeId
-  if (n.indexOf("minecraft:") != 0) return "textures/ui/car/what"
-  var id = idz[n.slice(10)]
-  if (id == undefined) return "textures/ui/car/what"
-  if (id >= 256) id = id + xtra
-  return "" + (id * 65536 + (g ? 32768 : 0))
-}
-
-function cell(x, sel) {
-  if (!x) return ["#n" + (sel ? "s" : "n") + "zxx", ""]
-  var en = x.getComponent("minecraft:enchantable")
-  var ee = en ? en.getEnchantments() : []
-  var g = ee.length > 0
-  var d = "z"
-  var du = x.getComponent("minecraft:durability")
-  if (du && du.damage > 0) {
-    var lv = Math.round(13 - du.damage * 13 / du.maxDurability)
-    if (lv < 0) lv = 0
-    if (lv > 13) lv = 13
-    d = "abcdefghijklmn".charAt(lv)
-  }
-  var cc = "xx"
-  if (x.amount > 9) cc = "" + x.amount
-  else if (x.amount > 1) cc = "x" + x.amount
-  var r = [{ text: "#" + (g ? "g" : "n") + (sel ? "s" : "n") + d + cc }]
-  if (x.nameTag) r.push({ text: (g ? "§b§o" : "§o") + x.nameTag })
-  else {
-    r.push({ text: g ? "§b" : "§f" })
-    r.push({ translate: x.localizationKey })
-  }
-  for (var q of ee) {
-    var nn = q.type.id.replace("minecraft:", "")
-    r.push({ text: "\n" + (nn == "binding" || nn == "vanishing" ? "§c" : "§7") })
-    r.push({ translate: "enchantment." + (ench2[nn] || nn) })
-    if (q.type.maxLevel > 1 || q.level > 1) {
-      r.push({ text: " " })
-      if (q.level <= 10) r.push({ translate: "enchantment.level." + q.level })
-      else r.push({ text: "" + q.level })
+function out(p, c, x) {
+  for (var j = 0; c && j < TS && x; j++) {
+    var y = c.getItem(j)
+    if (y && y.isStackableWith(x) && y.amount < y.maxAmount) {
+      var n = Math.min(x.amount, y.maxAmount - y.amount)
+      y.amount = y.amount + n
+      c.setItem(j, y)
+      if (x.amount - n <= 0) x = undefined
+      else x.amount = x.amount - n
     }
   }
-  for (var l of x.getLore()) r.push({ text: "\n§5§o" + l })
-  return [{ rawtext: r }, iconOf(x, g)]
+  for (var j2 = 0; c && j2 < TS && x; j2++) {
+    if (!c.getItem(j2)) {
+      c.setItem(j2, x)
+      x = undefined
+    }
+  }
+  if (x) p.dimension.spawnItem(x, p.location)
 }
 
-function openCos(p) {
+function fix(p) {
   var t = thingz[p.id]
-  if (!t || !t.ok) { p.sendMessage({ translate: "car.ui.loading" }); return }
-  if (t.op) return
-  t.op = true
-  var c = p.getComponent("minecraft:inventory").container
-  var eq = p.getComponent("minecraft:equippable")
-  var f = new ui.ActionFormData().title("car:cosarmor")
-  for (var k = 0; k < 49; k++) {
-    if (k > 8 && k < 13) {
-      f.button(t.m.k[k - 9] ? "#1" : "#0")
+  if (!t || !t.ld) return
+  var c = inv(p)
+  if (!c || c.size < 36) return
+  var kk = []
+  var x = c.getItem(TS)
+  if (!x || x.typeId != TOK) {
+    if (x && !isCar(x)) kk.push(x)
+    c.setItem(TS, mkTok(t))
+  } else if (x.amount != amt(t) || !x.keepOnDeath) c.setItem(TS, mkTok(t))
+  for (var j = 0; j < TS; j++) {
+    if (isCar(c.getItem(j))) c.setItem(j, undefined)
+  }
+  var cu = curz(p)
+  if (cu && isCar(cu.item)) cu.clear()
+  for (var q of kk) out(p, c, q)
+}
+
+function vfix(p) {
+  var t = thingz[p.id]
+  if (!t || !t.ld || !t.vc) return
+  var c = t.vc, kk = []
+  for (var i = 0; i < 4; i++) {
+    var y = c.getItem(i)
+    if (!y) {
+      c.setItem(i, mkPh(i))
       continue
     }
-    var z = cell(getz(p, k, c, eq), t.sel == k)
-    if (z[1]) f.button(z[0], z[1])
-    else f.button(z[0])
-  }
-  f.button("#n")
-  f.button(t.v ? "#1" : "#0")
-  showForm(p, f, function (r) {
-    t.op = false
-    if (!p.isValid) return
-    if (r.canceled) {
-      t.sel = -1
-      return
+    if (isCar(y)) {
+      if (y.typeId != PH[i]) c.setItem(i, mkPh(i))
+      continue
     }
-    clicky(p, r.selection)
-  })
-}
-
-function clicky(p, k) {
-  var t = thingz[p.id]
-  if (k == undefined) return
-  if (k == 49) {
-    t.sel = -1
-    return
+    var hh = i == 0 && t.m.hat && t.m.hat == y.typeId
+    if (!hh && !canGo(y, i)) {
+      kk.push(y)
+      c.setItem(i, mkPh(i))
+      t.sv = true
+      continue
+    }
+    if (!hh && y.amount > 1) {
+      var r = y.clone()
+      r.amount = y.amount - 1
+      y.amount = 1
+      c.setItem(i, y)
+      kk.push(r)
+      t.sv = true
+    }
   }
-  if (k == 50) {
-    t.v = !t.v
-    doViewThing(p, true)
-    openCos(p)
-    return
+  for (var j = 4; j < 9; j++) {
+    var want = (j < 8 ? t.m.k[j - 4] : t.m.v) ? 3 : 2
+    var z = c.getItem(j)
+    if (!z || z.typeId != TG || z.amount != want) c.setItem(j, mkTg(want))
   }
-  if (k > 8 && k < 13) {
-    t.m.k[k - 9] = !t.m.k[k - 9]
-    doTheProps(p)
+  var f = c.getItem(9)
+  if (!f || f.typeId != TG || f.amount != 1) c.setItem(9, mkTg(1))
+  var cu = curz(p)
+  if (cu && isCar(cu.item)) cu.clear()
+  var ic = inv(p)
+  for (var q of kk) out(p, ic, q)
+  var hz = c.getItem(0)
+  if (t.m.hat && (!hz || hz.typeId != t.m.hat)) {
+    t.m.hat = ""
     sm2(p, t.m)
-    openCos(p)
-    return
   }
-  var c = p.getComponent("minecraft:inventory").container
-  var eq = p.getComponent("minecraft:equippable")
-  if (t.sel < 0) {
-    var x = getz(p, k, c, eq)
-    if (x && !(k < 4 && isCursed(p, x))) t.sel = k
-  } else if (t.sel == k) t.sel = -1
-  else movez(p, t.sel, k, c, eq)
-  openCos(p)
+  props(p)
 }
 
-function movez(p, a, b, c, eq) {
+function props(p) {
+  var t = thingz[p.id], sig = "", vv = []
+  if (!t || !t.ld || !t.vc) return
+  for (var i = 0; i < 4; i++) {
+    var x = t.vc.getItem(i), v = 0, col = 10511680, gl = false
+    if (t.m.k[i]) v = 1
+    else if (x && !isCar(x)) {
+      v = lookTable_final[i][x.typeId.replace("minecraft:", "")] || 1
+      var dy = x.getComponent("minecraft:dyeable")
+      if (dy) {
+        var cc = dy.color || dy.defaultColor
+        if (cc) col = Math.round(cc.red * 255) * 65536 + Math.round(cc.green * 255) * 256 + Math.round(cc.blue * 255)
+      }
+      var en = x.getComponent("minecraft:enchantable")
+      if (en && en.getEnchantments().length > 0) gl = true
+    }
+    vv.push([v, col, gl])
+    sig += v + "," + col + "," + gl + ";"
+  }
+  if (sig == t.sig) return
+  t.sig = sig
+  for (var i3 = 0; i3 < 4; i3++) {
+    p.setProperty(propnames[i3], vv[i3][0])
+    p.setProperty(propnames[i3] + "c", vv[i3][1])
+    p.setProperty(propnames[i3] + "g", vv[i3][2])
+  }
+  s.sendScriptEvent("car:changed", JSON.stringify(makeObj(p)))
+}
+
+function makeObj(p) {
   var t = thingz[p.id]
-  var A = getz(p, a, c, eq), B = getz(p, b, c, eq)
-  if (!A) {
-    t.sel = -1
+  var o = { player: p.name, id: p.id, slots: [], hidden: t.m.h }
+  for (var i = 0; i < 4; i++) {
+    var x = t.vc && t.ld ? t.vc.getItem(i) : undefined
+    if (isCar(x)) x = undefined
+    o.slots.push({ slot: names[i], item: x ? x.typeId : "", amount: x ? x.amount : 0, name: x && x.nameTag ? x.nameTag : "", skin: !!t.m.k[i] })
+  }
+  return o
+}
+
+function sid(t, k) { return "car:c" + String(t.id).replace(/[^0-9a-zA-Z]/g, "_") + k }
+function slp(t) { var x = w.getDynamicProperty("car:sl" + t.id); return typeof x == "string" ? x : "" }
+function spot(d, x0, z0) {
+  var y0 = d.heightRange.max - 2
+  for (var k = 0; k < 16; k++) {
+    var l = { x: Math.floor(x0), y: y0 - k, z: Math.floor(z0) }
+    var es = [1]
+    try { es = d.getEntities({ location: { x: l.x + 0.5, y: l.y + 0.5, z: l.z + 0.5 }, maxDistance: 1.5 }) } catch (e) { }
+    if (!es.length) return l
+  }
+  return undefined
+}
+function wipe(e) {
+  try {
+    var c = e.getComponent("minecraft:inventory").container
+    for (var j = 0; j < c.size; j++) c.setItem(j, undefined)
+  } catch (er) { }
+  try { e.remove() } catch (er2) { }
+}
+
+function save(t) {
+  if (!t || !t.ld || !t.vc || !t.d || t.busy) return
+  var it = [], any = false
+  for (var i = 0; i < 4; i++) {
+    var x = t.vc.getItem(i)
+    if (x && !isCar(x)) any = true
+    else x = undefined
+    it.push(x)
+  }
+  var sm = w.structureManager, old = slp(t)
+  if (!any) {
+    try { sm.delete(sid(t, "a")) } catch (e) { }
+    try { sm.delete(sid(t, "b")) } catch (e) { }
+    w.setDynamicProperty("car:sl" + t.id, undefined)
+    t.sv = false
     return
   }
-  if (!okz(b, A)) return
-  if (B && A.isStackableWith(B) && B.amount < maxz(b, B)) {
-    var n = Math.min(A.amount, maxz(b, B) - B.amount)
-    B.amount = B.amount + n
-    if (!setz(p, b, B, c, eq)) return
-    if (A.amount - n > 0) {
-      A.amount = A.amount - n
-      setz(p, a, A, c, eq)
-    } else {
-      setz(p, a, undefined, c, eq)
-      t.sel = -1
+  var nw = old == "a" ? "b" : "a"
+  var d = t.d, l = spot(d, t.lx, t.lz)
+  if (!l) return
+  var e
+  try {
+    e = d.spawnEntity(LK, { x: l.x + 0.5, y: l.y + 0.5, z: l.z + 0.5 })
+    var c = e.getComponent("minecraft:inventory").container
+    for (var j = 0; j < 4; j++) c.setItem(j, it[j])
+  } catch (er) {
+    console.warn("[Cosmetic Armor Reworked] couldn't save cosmetic armor: " + er)
+    if (e) wipe(e)
+    return
+  }
+  t.sv = false
+  t.busy = true
+  s.runTimeout(function () {
+    t.busy = false
+    try {
+      try { sm.delete(sid(t, nw)) } catch (e2) { }
+      sm.createFromWorld(sid(t, nw), d, l, l, { includeBlocks: false, includeEntities: true, saveMode: mc.StructureSaveMode.World })
+      w.setDynamicProperty("car:sl" + t.id, nw)
+    } catch (er2) {
+      console.warn("[Cosmetic Armor Reworked] couldn't save cosmetic armor: " + er2)
+      t.sv = true
     }
-  } else if (!B) {
-    var n2 = Math.min(A.amount, maxz(b, A))
-    var C = A.clone()
-    C.amount = n2
-    if (!setz(p, b, C, c, eq)) return
-    if (A.amount - n2 > 0) {
-      A.amount = A.amount - n2
-      setz(p, a, A, c, eq)
-    } else {
-      setz(p, a, undefined, c, eq)
-      t.sel = -1
-    }
-  } else {
-    if (A.amount > maxz(b, A) || !okz(a, B) || B.amount > maxz(a, B) || (b < 4 && isCursed(p, B))) return
-    if (!setz(p, b, A, c, eq)) return
-    if (!setz(p, a, B, c, eq)) {
-      setz(p, b, B, c, eq)
+    wipe(e)
+  }, 1)
+}
+
+function load(p, n, alt) {
+  var t = thingz[p.id]
+  if (!t || t.ld) return
+  n = n || 0
+  var sm = w.structureManager, k = slp(t)
+  if (alt) k = k == "a" ? "b" : (k == "b" ? "a" : "")
+  var st = k ? sm.get(sid(t, k)) : undefined
+  if (!st) {
+    if (alt) console.warn("[Cosmetic Armor Reworked] couldn't find the saved cosmetic armor for " + p.name)
+    done(p)
+    return
+  }
+  var d = p.dimension, l = spot(d, p.location.x, p.location.z)
+  if (!l) {
+    if (n < 40) s.runTimeout(function () { if (p.isValid) load(p, n + 1, alt) }, 5)
+    return
+  }
+  try {
+    sm.place(st, d, l, { includeBlocks: false, includeEntities: true })
+  } catch (er) {
+    console.warn("[Cosmetic Armor Reworked] couldn't load cosmetic armor: " + er)
+    if (n < 40) s.runTimeout(function () { if (p.isValid) load(p, n + 1, alt) }, 20)
+    return
+  }
+  grab(p, d, l, 0, alt)
+}
+
+function grab(p, d, l, n, alt) {
+  var t = thingz[p.id]
+  if (!t || t.ld) return
+  var es = []
+  try { es = d.getEntities({ type: LK, location: { x: l.x + 0.5, y: l.y + 0.5, z: l.z + 0.5 }, maxDistance: 1.5 }) } catch (e) { }
+  var c = es.length ? es[0].getComponent("minecraft:inventory").container : undefined
+  var got = []
+  for (var i = 0; c && i < 4; i++) got.push(c.getItem(i))
+  if (!got.some(function (q) { return !!q })) {
+    if (n < 10) {
+      s.runTimeout(function () { if (p.isValid) grab(p, d, l, n + 1, alt) }, 1)
       return
     }
-    t.sel = -1
+    for (var q0 of es) wipe(q0)
+    if (!alt) load(p, 0, true)
+    else {
+      console.warn("[Cosmetic Armor Reworked] couldn't find the saved cosmetic armor for " + p.name)
+      done(p)
+    }
+    return
   }
-  if ((a > 4 && a < 9) || (b > 4 && b < 9)) fin(p)
-  if (a < 4 || b < 4) p.playSound("armor.equip_generic")
+  for (var i2 = 0; i2 < 4; i2++) if (got[i2]) t.vc.setItem(i2, got[i2])
+  for (var q of es) wipe(q)
+  if (alt) t.sv = true
+  done(p)
+}
+
+function bye(t, n) {
+  if (t.busy && n < 10) {
+    s.runTimeout(function () { bye(t, n + 1) }, 2)
+    return
+  }
+  if (t.sv) save(t)
+}
+
+function done(p) {
+  var t = thingz[p.id]
+  if (!t || t.ld) return
+  t.ld = true
+  if (!t.m.w3) {
+    var c = inv(p)
+    if (t.m.w2 && c) {
+      for (var i = 0; i < 4; i++) {
+        var y = c.getItem(32 + i)
+        if (!y || isCar(y)) continue
+        c.setItem(32 + i, undefined)
+        var cur = t.vc ? t.vc.getItem(i) : y
+        if (!cur || isCar(cur)) t.vc.setItem(i, y)
+        else out(p, c, y)
+      }
+      var o = c.getItem(31)
+      if (o && o.typeId == TOK) c.setItem(31, undefined)
+      t.sv = true
+    }
+    t.m.w3 = true
+    sm2(p, t.m)
+    p.sendMessage({ translate: "car.msg.welcome" })
+  }
+  vfix(p)
+  fix(p)
+  dirt.add(p.id)
+  vdirt.add(p.id)
+  qq()
+}
+
+function setup(p) {
+  var t = thingz[p.id] = { id: p.id, m: gm2(p), sig: "", ld: false, sv: false, op: 0, d: p.dimension, lx: p.location.x, lz: p.location.z }
+  try {
+    t.vc = w.virtualContainerManager.create({ size: VN, title: VT })
+  } catch (e) {
+    console.warn("[Cosmetic Armor Reworked] couldn't make the cosmetic armor screen: " + e)
+  }
+  load(p)
+}
+
+function wantOpen(p) {
+  var t = thingz[p.id]
+  if (!t || !t.vc) return
+  t.op = s.currentTick + 200
+  t.ot = s.currentTick
+  tryOpen(p)
+}
+
+function tryOpen(p) {
+  var t = thingz[p.id]
+  if (!t || !t.op || !p.isValid) return
+  if (s.currentTick > t.op) {
+    t.op = 0
+    return
+  }
+  if (!t.ld) {
+    s.runTimeout(function () { tryOpen(p) }, 2)
+    return
+  }
+  try {
+    vfix(p)
+    t.vc.open(p)
+    t.op = 0
+  } catch (e) {
+    var r = e ? e.reason : ""
+    if (r == "ContainerScreenOpen" || r == "PreviousScreenClosing" || r == "PlayerNotReady") s.runTimeout(function () { tryOpen(p) }, 1)
+    else t.op = 0
+  }
+}
+
+function qq() {
+  if (qd) return
+  qd = true
+  s.run(pass)
+}
+
+function pass() {
+  qd = false
+  var pz = {}
+  for (var p of w.getAllPlayers()) {
+    pz[p.id] = p
+    var tp = thingz[p.id]
+    if (tp) {
+      tp.d = p.dimension
+      tp.lx = p.location.x
+      tp.lz = p.location.z
+    }
+  }
+  var sq = spq
+  spq = []
+  for (var e of sq) {
+    if (!e.isValid) continue
+    var ic = e.getComponent("minecraft:item")
+    if (!ic) continue
+    var st = ic.itemStack
+    if (!isCar(st)) continue
+    var pls = e.dimension.getPlayers({ location: e.location, maxDistance: 6 })
+    var pl = pls.find(function (q) {
+      var tq = thingz[q.id], cq = inv(q), z = cq ? cq.getItem(TS) : undefined
+      return tq && tq.ld && (!z || z.typeId != TOK || z.amount != amt(tq))
+    }) || e.dimension.getPlayers({ location: e.location, maxDistance: 6, closest: 1 })[0]
+    e.remove()
+    if (!pl || !thingz[pl.id] || st.typeId != TOK) continue
+    var tt = thingz[pl.id]
+    if (st.amount >= 2) wantOpen(pl)
+    else {
+      tt.m.v = !tt.m.v
+      sm2(pl, tt.m)
+      doViewThing(pl, true)
+      vdirt.add(pl.id)
+    }
+    dirt.add(pl.id)
+  }
+  var dd = Array.from(dirt)
+  dirt.clear()
+  for (var id of dd) if (pz[id] && thingz[id]) fix(pz[id])
+  var vd = Array.from(vdirt)
+  vdirt.clear()
+  for (var id2 of vd) if (pz[id2] && thingz[id2]) vfix(pz[id2])
+  for (var id3 in thingz) {
+    var t3 = thingz[id3]
+    if (!t3.sv || !pz[id3] || s.currentTick < (t3.nx || 0)) continue
+    save(t3)
+    if (t3.sv) t3.nx = s.currentTick + 40
+  }
 }
 
 function doViewThing(v, flip) {
   var t = thingz[v.id]
   if (!t) return
   for (var q of w.getAllPlayers()) {
-    if (t.v) v.setPropertyOverrideForEntity(q, "car:on", false)
+    if (t.m.v) v.setPropertyOverrideForEntity(q, "car:on", false)
     else if (flip) {
       try { v.clearPropertyOverridesForEntity(q) } catch (e) { }
     }
@@ -358,25 +466,38 @@ function doViewThing(v, flip) {
 }
 
 function hatswap(p) {
-  var eq = p.getComponent("minecraft:equippable")
-  var t = thingz[p.id]
-  var h = eq.getEquipment(mc.EquipmentSlot.Mainhand)
-  eq.setEquipment(mc.EquipmentSlot.Mainhand, t.it[0])
-  t.it[0] = h
-  fin(p)
+  var t = thingz[p.id], c = inv(p)
+  if (!t || !c || !t.ld || !t.vc) return
+  var sl = p.selectedSlotIndex
+  var h = c.getItem(sl), hat = t.vc.getItem(0)
+  if (isCar(hat)) hat = undefined
+  if (isCar(h) || (!h && !hat)) return
+  t.vc.setItem(0, h ? h : mkPh(0))
+  c.setItem(sl, hat)
+  t.m.hat = h ? h.typeId : ""
+  sm2(p, t.m)
+  t.sv = true
+  dirt.add(p.id)
+  vdirt.add(p.id)
+  qq()
 }
 
 function clearit(p) {
   var t = thingz[p.id], n = 0
-  if (!t || !t.ok) return 0
-  for (var i = 0; i < 4; i++) if (t.it[i]) { n += t.it[i].amount; t.it[i] = undefined }
-  fin(p)
+  if (!t || !t.ld || !t.vc) return 0
+  for (var i = 0; i < 4; i++) {
+    var x = t.vc.getItem(i)
+    if (x && !isCar(x)) {
+      n += x.amount
+      t.vc.setItem(i, mkPh(i))
+    }
+  }
+  t.m.hat = ""
+  sm2(p, t.m)
+  t.sv = true
+  vdirt.add(p.id)
+  qq()
   return n
-}
-
-function rnd2() {
-  var a = Math.random() || 0.0001, b = Math.random()
-  return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * b)
 }
 
 function findGuy(n) {
@@ -400,11 +521,10 @@ function hideThing(p, a, b, c) {
 
 s.beforeEvents.startup.subscribe(function (e) {
   var cr = e.customCommandRegistry
-  cr.registerCommand({ name: "car:coshat", description: "Swap your held item with your cosmetic helmet", permissionLevel: mc.CommandPermissionLevel.Any, cheatsRequired: false }, function (o) {
+  cr.registerCommand({ name: "car:coshat", description: "Swap your held item with your cosmetic helmet!", permissionLevel: mc.CommandPermissionLevel.Any, cheatsRequired: false }, function (o) {
     var p = o.sourceEntity
     if (!p || p.typeId != "minecraft:player") return { status: mc.CustomCommandStatus.Failure, message: "Only players can use this command." }
     if (CONFIGGET().nohat) return { status: mc.CustomCommandStatus.Failure, message: "The /coshat command is disabled on this world." }
-    if (!thingz[p.id] || !thingz[p.id].ok) return { status: mc.CustomCommandStatus.Failure, message: "Your cosmetic armor is still loading. Try again in a moment." }
     s.run(function () { hatswap(p) })
     return { status: mc.CustomCommandStatus.Success }
   })
@@ -425,75 +545,112 @@ s.beforeEvents.startup.subscribe(function (e) {
 
 w.afterEvents.playerSpawn.subscribe(function (e) {
   var p = e.player
-  if (!thingz[p.id]) loadStuffNow(p)
-  var t = thingz[p.id]
-  if (e.initialSpawn && !t.m.wl) {
-    t.m.wl = true
-    sm2(p, t.m)
-    p.sendMessage({ translate: "car.msg.welcome" })
-  }
+  if (!thingz[p.id]) setup(p)
   for (var v of w.getAllPlayers()) {
     var tv = thingz[v.id]
-    if (tv && tv.v) v.setPropertyOverrideForEntity(p, "car:on", false)
+    if (tv && tv.m.v) v.setPropertyOverrideForEntity(p, "car:on", false)
   }
   doViewThing(p)
+  dirt.add(p.id)
+  vdirt.add(p.id)
+  qq()
 })
 
 w.beforeEvents.playerLeave.subscribe(function (e) {
   var id = e.player.id
   s.run(function () {
+    var t = thingz[id]
     delete thingz[id]
-    delete t4p[id]
+    if (t) bye(t, 0)
   })
+})
+
+w.afterEvents.playerInventoryItemChange.subscribe(function (e) {
+  dirt.add(e.player.id)
+  qq()
+})
+
+w.afterEvents.playerCursorItemGrab.subscribe(function (e) {
+  if (!isCar(e.item)) return
+  var cu = curz(e.player)
+  if (cu) cu.clear()
+  dirt.add(e.player.id)
+  vdirt.add(e.player.id)
+  qq()
+})
+
+w.afterEvents.virtualContainerItemChange.subscribe(function (e) {
+  var p = e.player, t = p ? thingz[p.id] : undefined
+  if (!t || !t.vc || e.container.title != VT) return
+  var sl = e.slot
+  if (sl < 4) t.sv = true
+  else if (sl < 9) {
+    var b = e.beforeItemStack, a = e.itemStack
+    var ba = b && b.typeId == TG ? b.amount : 0, aa = a && a.typeId == TG ? a.amount : 0
+    if (aa < ba) {
+      if (sl < 8) t.m.k[sl - 4] = !t.m.k[sl - 4]
+      else {
+        t.m.v = !t.m.v
+        doViewThing(p, true)
+      }
+      sm2(p, t.m)
+      dirt.add(p.id)
+    }
+  }
+  vdirt.add(p.id)
+  qq()
+})
+
+w.afterEvents.virtualContainerClose.subscribe(function (e) {
+  if (e.container.title != VT) return
+  var p = e.player
+  try { if (!p.isValid) return } catch (er) { return }
+  var t = thingz[p.id]
+  if (!t) return
+  if (e.reason == "UserBusy" && t.ot && s.currentTick - t.ot < 100) {
+    t.op = s.currentTick + 60
+    s.runTimeout(function () { tryOpen(p) }, 2)
+  }
+  dirt.add(p.id)
+  vdirt.add(p.id)
+  qq()
+})
+
+w.afterEvents.entitySpawn.subscribe(function (e) {
+  if (e.entity.typeId != "minecraft:item") return
+  spq.push(e.entity)
+  qq()
 })
 
 w.afterEvents.entityDie.subscribe(function (e) {
   var p = e.deadEntity
   if (p.typeId != "minecraft:player") return
   var t = thingz[p.id]
-  if (!t || !t.ok) return
+  if (!t || !t.ld || !t.vc) return
   if (w.gameRules.keepInventory || CONFIGGET().keep || p.hasTag("car:keep_cos")) return
-  var any = false
-  for (var i = 0; i < 4; i++) if (t.it[i]) any = true
-  if (!any) return
-  s.sendScriptEvent("car:death_drops", JSON.stringify(makeObj(p)))
-  var d = p.dimension, l = p.location
+  var o = { player: p.name, id: p.id, slots: [] }, any = false
   for (var i = 0; i < 4; i++) {
-    var x = t.it[i]
+    var x = t.vc.getItem(i)
+    if (isCar(x)) x = undefined
+    o.slots.push({ slot: names[i], item: x ? x.typeId : "", amount: x ? x.amount : 0, name: x && x.nameTag ? x.nameTag : "" })
     if (!x) continue
-    var left = x.amount
-    while (left > 0) {
-      var n = Math.min(left, Math.floor(Math.random() * 21) + 10)
-      var y2 = x.clone()
-      y2.amount = n
-      left = left - n
-      var it = d.spawnItem(y2, { x: l.x + Math.random() * 0.75 + 0.125, y: l.y + Math.random() * 0.75, z: l.z + Math.random() * 0.75 + 0.125 })
-      it.applyImpulse({ x: rnd2() * 0.05, y: rnd2() * 0.05 + 0.2, z: rnd2() * 0.05 })
+    any = true
+    if (!vanish(x)) {
+      try { p.dimension.spawnItem(x, p.location) } catch (er) { }
     }
-    t.it[i] = undefined
+    t.vc.setItem(i, mkPh(i))
   }
-  fin(p)
-})
-
-w.afterEvents.playerButtonInput.subscribe(function (e) {
-  if (e.button != mc.InputButton.Sneak || e.newButtonState != mc.ButtonState.Pressed) return
-  var p = e.player, t = thingz[p.id]
-  if (!t) return
-  if (p.getRotation().x > -60) return
-  var now = s.currentTick
-  if (t4p[p.id] != undefined && now - t4p[p.id] <= 10) {
-    delete t4p[p.id]
-    openCos(p)
-  } else t4p[p.id] = now
+  if (!any) return
+  t.sv = true
+  vdirt.add(p.id)
+  qq()
+  s.sendScriptEvent("car:death_drops", JSON.stringify(o))
 })
 
 s.afterEvents.scriptEventReceive.subscribe(function (e) {
   var id = e.id
   var src = e.sourceEntity && e.sourceEntity.typeId == "minecraft:player" ? e.sourceEntity : undefined
-  if (id == "car:open") {
-    var p = findGuy(e.message) || src
-    if (p) openCos(p)
-  } else if (id == "car:get") {
+  if (id == "car:get") {
     var p = findGuy(e.message) || src
     if (p && thingz[p.id]) s.sendScriptEvent("car:stacks", JSON.stringify(makeObj(p)))
   } else if (id == "car:set_hidden") {
@@ -505,14 +662,23 @@ s.afterEvents.scriptEventReceive.subscribe(function (e) {
     var p = findGuy(o.player) || src
     if (p && thingz[p.id] && o.slot >= 0 && o.slot < 4) {
       thingz[p.id].m.k[o.slot] = !!o.skin
-      fin(p)
+      sm2(p, thingz[p.id].m)
+      vdirt.add(p.id)
+      qq()
     }
   }
 })
 
 s.runInterval(function () {
   for (var p of w.getAllPlayers()) {
-    if (!thingz[p.id]) loadStuffNow(p)
-    else if (thingz[p.id].v) doViewThing(p)
+    if (!thingz[p.id]) setup(p)
+    else dirt.add(p.id)
+  }
+  qq()
+}, 10)
+
+s.runInterval(function () {
+  for (var p of w.getAllPlayers()) {
+    if (thingz[p.id] && thingz[p.id].m.v) doViewThing(p)
   }
 }, 100)
