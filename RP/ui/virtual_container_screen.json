@@ -1,0 +1,257 @@
+{
+  "namespace": "virtual_container",
+  "desktop_panel": {
+    "type": "panel",
+    "variables": [
+      {
+        "requires": "$container_rows_1",
+        "$container_root_size": [
+          176,
+          130
+        ],
+        "$container_top_half_size": [
+          "100%",
+          42
+        ]
+      },
+      {
+        "requires": "$container_rows_2",
+        "$container_root_size": [
+          176,
+          148
+        ],
+        "$container_top_half_size": [
+          "100%",
+          60
+        ]
+      },
+      {
+        "requires": "$container_rows_3",
+        "$container_root_size": [
+          176,
+          166
+        ],
+        "$container_top_half_size": [
+          "100%",
+          78
+        ]
+      },
+      {
+        "requires": "$container_rows_4",
+        "$container_root_size": [
+          176,
+          184
+        ],
+        "$container_top_half_size": [
+          "100%",
+          96
+        ]
+      },
+      {
+        "requires": "$container_rows_5",
+        "$container_root_size": [
+          176,
+          202
+        ],
+        "$container_top_half_size": [
+          "100%",
+          114
+        ]
+      },
+      {
+        "requires": "$container_rows_6",
+        "$container_root_size": [
+          176,
+          220
+        ],
+        "$container_top_half_size": [
+          "100%",
+          132
+        ]
+      },
+      {
+        "requires": "(($container_title = 'cos.gui.buttoncos') or ($container_size = 10))",
+        "$car_v": true,
+        "$container_root_size": [
+          176,
+          166
+        ],
+        "$container_top_half_size": [
+          "100%",
+          83
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {
+          "control_name": "@virtual_container.selected_item_details"
+        }
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "control_name": "@common.item_lock_notification"
+        }
+      },
+      {
+        "root_panel@common.root_panel": {
+          "size": "$container_root_size",
+          "layer": 1,
+          "controls": [
+            {
+              "common_panel@common.common_panel": {}
+            },
+            {
+              "container_panel": {
+                "type": "panel",
+                "layer": 5,
+                "controls": [
+                  {
+                    "panel_top_half@virtual_container.panel_top_half": {}
+                  },
+                  {
+                    "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {
+                      "ignored": "$car_v"
+                    }
+                  },
+                  {
+                    "car_bottom@common.inventory_panel_bottom_half": {
+                      "ignored": "(not $car_v)"
+                    }
+                  },
+                  {
+                    "hotbar_grid@common.hotbar_grid_template": {}
+                  },
+                  {
+                    "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+                  },
+                  {
+                    "flying_item_renderer@common.flying_item_renderer": {
+                      "layer": 15
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+              "gamepad_cursor@common.gamepad_cursor_button": {}
+            }
+          ]
+        }
+      }
+    ],
+    "$car_v|default": false
+  },
+  "panel_top_half": {
+    "type": "panel",
+    "size": "$container_top_half_size",
+    "offset": [
+      0,
+      11
+    ],
+    "anchor_to": "top_left",
+    "anchor_from": "top_left",
+    "controls": [
+      {
+        "container_label@virtual_container.container_label": {
+          "ignored": "$car_v"
+        }
+      },
+      {
+        "item_grid@virtual_container.item_grid": {
+          "offset": [
+            7,
+            10
+          ],
+          "ignored": "$car_v"
+        }
+      },
+      {
+        "car_cos@car_inv.vtop": {
+          "ignored": "(not $car_v)",
+          "offset": [
+            0,
+            -11
+          ]
+        }
+      }
+    ],
+    "$car_v|default": false
+  },
+  "pocket_panel": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {
+          "layer": 3
+        }
+      },
+      {
+        "header@virtual_container.pocket_header_area": {
+          "layer": 2
+        }
+      },
+      {
+        "bg@virtual_container.pocket_background_panel": {
+          "layer": 0
+        }
+      },
+      {
+        "inventory@virtual_container.pocket_half_screen": {
+          "$container_size": 35,
+          "$pane_collection": "combined_hotbar_and_inventory_items"
+        }
+      },
+      {
+        "container@virtual_container.pocket_half_screen": {
+          "anchor_from": "top_middle",
+          "$pane_collection": "virtual_container_items",
+          "ignored": "$car_v"
+        }
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "$offset": [
+            0,
+            "85%"
+          ]
+        }
+      },
+      {
+        "gamepad_cursor@common.gamepad_cursor_button": {}
+      },
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      {
+        "hold_icon@common.inventory_take_progress_icon_button": {}
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 12
+        }
+      },
+      {
+        "car@car_inv.vpocket": {
+          "ignored": "(not $car_v)"
+        }
+      }
+    ],
+    "$car_v|default": false,
+    "variables": [
+      {
+        "requires": "(($container_title = 'cos.gui.buttoncos') or ($container_size = 10))",
+        "$car_v": true
+      }
+    ]
+  }
+}

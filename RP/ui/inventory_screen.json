@@ -1,0 +1,23 @@
+{
+  "namespace": "crafting",
+  "survival_panel_top_half": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "50%"
+    ],
+    "anchor_to": "top_left",
+    "anchor_from": "top_left",
+    "controls": [
+      {
+        "player_armor_panel@player_armor_panel": {}
+      },
+      {
+        "crafting_panel@crafting_panel_2x2": {}
+      },
+      {
+        "car_cos@car_inv.top": {}
+      }
+    ]
+  }
+}

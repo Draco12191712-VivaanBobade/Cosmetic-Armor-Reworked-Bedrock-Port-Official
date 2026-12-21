@@ -1,0 +1,170 @@
+{
+  "namespace": "horse_pocket",
+  "horse_panel": {
+    "type": "panel",
+    "controls": [
+      {
+        "gamepad_helpers@common.container_gamepad_helpers": {
+          "size": [
+            "90%-4px",
+            26
+          ],
+          "offset": [
+            "2%+4px",
+            -6
+          ]
+        }
+      },
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      {
+        "gamepad_cursor@common.gamepad_cursor_button": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "$offset": [
+            0,
+            "85%"
+          ]
+        }
+      },
+      {
+        "base_panel": {
+          "type": "panel",
+          "size": [
+            "100%-8px",
+            "100%-4px"
+          ],
+          "controls": [
+            {
+              "root_panel@common.root_panel": {
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "size": [
+                  "100% - 29px",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hold_icon@common.inventory_take_progress_icon_button": {}
+            },
+            {
+              "bg@common.common_panel": {
+                "size": [
+                  "100% - 29px",
+                  "100%"
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "layer": 1,
+                "$dialog_background": "dialog_background_opaque",
+                "$show_close_button": false
+              }
+            },
+            {
+              "interactive_tabs@horse_pocket.interactive_tabs": {}
+            },
+            {
+              "close_button@horse_pocket.close_button": {
+                "focus_enabled": false,
+                "offset": [
+                  7,
+                  4
+                ],
+                "layer": 5
+              }
+            },
+            {
+              "inventory@horse_pocket.half_screen_inventory": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  30,
+                  0
+                ],
+                "$container_size": 35,
+                "$pane_collection": "combined_hotbar_and_inventory_items"
+              }
+            },
+            {
+              "equipment@horse_pocket.equip_middle_screen": {
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  15,
+                  0
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "chest_tab": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "visible": false,
+                "controls": [
+                  {
+                    "visual_tabs_chest@horse_pocket.visual_tabs_chest": {}
+                  },
+                  {
+                    "chest@horse_pocket.half_screen_chest": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "$container_size": "$chest_size",
+                      "$pane_collection": "container_items"
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "chest_tab_interactive",
+                    "source_property_name": "#toggle_state",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "renderer_tab": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "controls": [
+                  {
+                    "visual_tabs_equip@horse_pocket.visual_tabs_equip": {}
+                  },
+                  {
+                    "renderer@horse_pocket.half_screen_renderer": {
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle"
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "renderer_tab_interactive",
+                    "source_property_name": "#toggle_state",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 10
+        }
+      }
+    ]
+  }
+}
