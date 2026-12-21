@@ -5,5 +5,4 @@ cos.gui.buttoncos=CosmeticArmor
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=Removed %s items in cosmetic armor inventory from player %s
 cos.command.clearcosarmor.success.multiple=Removed %s items in cosmetic armor inventory from %s players
-car.msg.welcome=Cosmetic Armor Reworked: look straight up and double-tap sneak to open the Cosmetic Armor inventory.
-car.ui.loading=Your cosmetic armor is still loading. Try again in a moment.
+car.msg.welcome=Cosmetic Armor Reworked: open your inventory and click the shirt button next to your player to open the cosmetic armor slots (on touch screens it is in the Armor tab). The add-on keeps the last slot of your inventory for itself, so anything that was there has been moved.

@@ -5,5 +5,4 @@ cos.gui.buttoncos=Kosmetische Rüstung
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=Removed %s items in cosmetic armor inventory from player %s
 cos.command.clearcosarmor.success.multiple=Removed %s items in cosmetic armor inventory from %s players
-car.msg.welcome=Kosmetische Rüstung: Schau senkrecht nach oben und tippe zweimal auf Schleichen, um das Inventar der kosmetischen Rüstung zu öffnen.
-car.ui.loading=Deine kosmetische Rüstung lädt noch. Versuche es gleich noch einmal.
+car.msg.welcome=Cosmetic Armor Reworked: Öffne dein Inventar und klicke auf den Hemd-Knopf neben deiner Figur, um die Plätze für kosmetische Rüstung zu öffnen (auf Touchscreens im Rüstungs-Tab). Das Add-on belegt den letzten Platz deines Inventars, darum wurde alles, was dort lag, verschoben.

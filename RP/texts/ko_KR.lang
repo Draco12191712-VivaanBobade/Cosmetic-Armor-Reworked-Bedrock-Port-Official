@@ -5,5 +5,4 @@ cos.gui.buttoncos=코스메틱 아머
 cos.gui.buttonnormal=보통
 cos.command.clearcosarmor.success.single=%s 아이템을 %s 플레이어의 코스메틱 인벤토리에서 지웠습니다.
 cos.command.clearcosarmor.success.multiple=%s 아이템들을 %s 플레이어의 코스메틱 인벤토리에서 지웠습니다.
-car.msg.welcome=코스메틱 아머: 바로 위를 보고 웅크리기를 두 번 누르면 코스메틱 아머 인벤토리가 열립니다.
-car.ui.loading=코스메틱 아머를 불러오는 중입니다. 잠시 후 다시 시도하세요.
+car.msg.welcome=Cosmetic Armor Reworked: 인벤토리를 열고 캐릭터 옆의 셔츠 버튼을 누르면 코스메틱 아머 슬롯이 열립니다(터치 화면에서는 갑옷 탭에 있습니다). 애드온이 인벤토리의 마지막 한 칸을 사용하므로 그곳에 있던 아이템은 옮겨졌습니다.

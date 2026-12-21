@@ -5,5 +5,4 @@ cos.gui.buttoncos=Kosmetické brnění
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=Odstranění %s položky z inventáře kosmetického brnění u %s hráče
 cos.command.clearcosarmor.success.multiple=Odstraněno %s položek z inventáře kosmetického brnění u %s hráčů
-car.msg.welcome=Kosmetické brnění: podívejte se přímo nahoru a dvakrát klepněte na plížení, otevře se inventář kosmetického brnění.
-car.ui.loading=Kosmetické brnění se ještě načítá. Zkuste to za chvíli.
+car.msg.welcome=Cosmetic Armor Reworked: otevřete inventář a klikněte na tlačítko s tričkem vedle postavy, otevřou se sloty kosmetického brnění (na dotykových obrazovkách je na kartě Brnění). Doplněk si nechává poslední slot inventáře, takže to, co v něm bylo, se přesunulo.

@@ -5,5 +5,4 @@ cos.gui.buttoncos=CosmeticArmor
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=%s eşyaları, %s oyuncusunun kozmetik zırh envanterinden silindi.
 cos.command.clearcosarmor.success.multiple=%s eşyaları, %s oyuncularının kozmetik zırh envanterinden silindi.
-car.msg.welcome=Kozmetik Zırh: kozmetik zırh envanterini açmak için dümdüz yukarı bak ve iki kez eğil tuşuna bas.
-car.ui.loading=Kozmetik zırhın hâlâ yükleniyor. Birazdan tekrar dene.
+car.msg.welcome=Cosmetic Armor Reworked: kozmetik zırh yuvalarını açmak için envanterini aç ve karakterinin yanındaki tişört düğmesine tıkla (dokunmatik ekranlarda Zırh sekmesindedir). Eklenti envanterinin son yuvasını kendine ayırır, bu yüzden orada olanlar taşındı.

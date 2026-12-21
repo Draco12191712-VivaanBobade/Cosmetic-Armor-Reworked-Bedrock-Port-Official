@@ -5,5 +5,4 @@ cos.gui.buttoncos=コスメチック
 cos.gui.buttonnormal=ノーマル
 cos.command.clearcosarmor.success.single=プレイヤー %2$s のコスメチックインベントリから %1$s 個のアイテムを消去しました
 cos.command.clearcosarmor.success.multiple=%2$s 人のプレイヤーのコスメチックインベントリから %1$s 個のアイテムを消去しました
-car.msg.welcome=コスメチック: 真上を見てスニークを2回押すと、コスメチックインベントリが開きます。
-car.ui.loading=コスメチック防具を読み込み中です。少し待ってからもう一度試してください。
+car.msg.welcome=Cosmetic Armor Reworked: インベントリを開いてキャラクターの横にあるシャツのボタンを押すと、コスメチック防具のスロットが開きます（タッチ画面では防具タブにあります）。アドオンがインベントリの最後の1スロットを使うため、そこにあったアイテムは移動しました。

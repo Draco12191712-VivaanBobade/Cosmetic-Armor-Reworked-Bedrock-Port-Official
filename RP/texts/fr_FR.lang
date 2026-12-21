@@ -5,5 +5,4 @@ cos.gui.buttoncos=Cosmetic Armor
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=Suppression de %s items dans l'inventaire d'armure cosmétiques du joueur %s
 cos.command.clearcosarmor.success.multiple=Suppression de %s items dans l'inventaire d'armure cosmétique de %s joueurs
-car.msg.welcome=Armure cosmétique : regardez droit vers le haut et appuyez deux fois sur s'accroupir pour ouvrir l'inventaire d'armure cosmétique.
-car.ui.loading=Votre armure cosmétique est encore en chargement. Réessayez dans un instant.
+car.msg.welcome=Cosmetic Armor Reworked : ouvrez votre inventaire et cliquez sur le bouton en forme de t-shirt à côté de votre personnage pour ouvrir les emplacements d'armure cosmétique (sur écran tactile, il est dans l'onglet Armure). L'add-on garde le dernier emplacement de votre inventaire, donc ce qui s'y trouvait a été déplacé.

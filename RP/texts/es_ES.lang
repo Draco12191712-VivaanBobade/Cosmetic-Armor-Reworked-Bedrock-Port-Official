@@ -5,5 +5,4 @@ cos.gui.buttoncos=Armadura cosmética
 cos.gui.buttonnormal=Normal
 cos.command.clearcosarmor.success.single=Se ha eliminado %s objetos en el inventario de armadura cosmética del jugador %s
 cos.command.clearcosarmor.success.multiple=Se ha eliminado %s objetos en el inventario de armadura cosmética de %s jugadores
-car.msg.welcome=Armadura cosmética: mira hacia arriba y pulsa agacharse dos veces para abrir el inventario de armadura cosmética.
-car.ui.loading=Tu armadura cosmética aún se está cargando. Inténtalo en un momento.
+car.msg.welcome=Cosmetic Armor Reworked: abre tu inventario y pulsa el botón de la camiseta junto a tu personaje para abrir las ranuras de armadura cosmética (en pantallas táctiles está en la pestaña Armadura). El complemento se reserva la última ranura de tu inventario, así que lo que había ahí se ha movido.
